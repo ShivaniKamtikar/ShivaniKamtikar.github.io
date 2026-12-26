@@ -49,6 +49,47 @@
         color: #1772d0;
         border-bottom-color: #1772d0;
       }
+      /* ---- Intro: photo beside text ---- */
+      .intro {
+        display: grid;
+        grid-template-columns: 63% 37%;
+        grid-template-rows: 1fr auto auto auto 1fr;
+        grid-template-areas:
+          ".     photo"
+          "name  photo"
+          "p1    photo"
+          "rest  photo"
+          ".     photo";
+        align-items: center;
+        padding: 2.5%;
+        box-sizing: border-box;
+      }
+      .intro-name  { grid-area: name; margin-top: 0; }
+      .intro-p1    { grid-area: p1; margin: 0 0 1em; padding-right: 4%; }
+      .intro-rest  { grid-area: rest; padding-right: 4%; }
+      .intro-rest p:first-child { margin-top: 0; }
+      .intro-photo { grid-area: photo; text-align: center; align-self: center; }
+      .intro-photo .headshot-wrap { width: 200px; height: 240px; }
+
+      @media (max-width: 600px) {
+        .intro {
+          grid-template-columns: 1fr 120px;
+          grid-template-rows: auto auto auto;
+          grid-template-areas:
+            "name name"
+            "p1   photo"
+            "rest rest";
+          column-gap: 12px;
+          padding: 4%;
+        }
+        .intro-p1, .intro-rest { padding-right: 0; }
+        .intro-photo { align-self: start; }
+        .intro-photo .headshot-wrap { width: 120px; height: 144px; }
+        .intro-photo .logos { gap: 8px !important; margin-top: 8px !important; }
+        .intro-photo .logos img { height: 26px !important; }
+        nav.topnav .nav-inner { flex-wrap: wrap; gap: 6px 16px; }
+        nav.topnav a { font-size: 14px; }
+      }
     </style>
   </head>
 
@@ -72,39 +113,38 @@
       <tr>
         <td>
           <!-- Header / Intro -->
-          <table id="about" style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr>
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align:center; font-size: 32px; font-weight: 700;">Shivani Kamtikar</p>
-                <p>
+          <div id="about" class="intro">
+            <p class="name intro-name" style="text-align:center; font-size: 32px; font-weight: 700;">Shivani Kamtikar</p>
+            <p class="intro-p1">
                   I work at <strong>Waymo</strong> in Robotics with <a href="https://scholar.google.com/citations?user=tqcSvFIAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Vishy Vishwanathan</a>. I have a Ph.D. in Computer Science from the University of Illinois Urbana‑Champaign (UIUC), where my advisor was <a href="http://daslab.illinois.edu/index.html#girish" target="_blank" rel="noopener noreferrer">Prof. Girish Chowdhary</a>. My thesis was <em>Manipulation Under Contact and Occlusion: Learning-Based Control, Planning, and Prediction for Soft and Dexterous Robots</em>.
-                  <br><br>
+            </p>
+            <div class="intro-photo">
+                <a href="images/headshot.jpg">
+                  <div class="headshot-wrap" style="overflow:hidden;border-radius:50%;display:inline-block;">
+                    <img style="width:100%;height:100%;object-fit:cover;object-position:center top;" alt="profile photo" src="images/headshot.jpg" class="hoverZoomLink">
+                  </div>
+                </a>
+               <!-- Logos section -->
+                <div class="logos" style="margin-top:15px; display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap;">
+                  <img src="images/waymo-logo.png" alt="Waymo Logo" style="height:50px;">
+                  <img src="images/UIUC-Logo.jpg" alt="UIUC Logo" style="height:50px;">
+                </div>
+            </div>
+            <div class="intro-rest">
+              <p>
                   During my Ph.D., I worked at Amazon Robotics as an Applied Scientist II with <a href="https://scholar.google.com/citations?user=73FHLFAAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Harpreet Sawhney</a>, <a href="https://coe.northeastern.edu/people/padir-taskin/" target="_blank" rel="noopener noreferrer">Prof. Taskin Padir</a>, and <a href="https://scholar.google.com/citations?user=csyOsa8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Joshua Migdal</a>. I received my MSCS from UIUC and BTech from Pune University.
-                </p>
-                <p>
+              </p>
+              <p>
                   Outside research, I enjoy hiking, traveling, painting, reading, and growing a small jungle of houseplants!
-                </p>
-                <p style="text-align:center">
+              </p>
+              <p style="text-align:center">
                   <a href="mailto:shivani.kamtikar@gmail.com">Email</a> &nbsp;/&nbsp;
                   <a href="data/Shivani_Kamtikar_CV.pdf" target="_blank">CV</a> &nbsp;/&nbsp;
                   <a href="https://scholar.google.com/citations?user=JT_wO4kAAAAJ&hl=en" target="_blank">Scholar</a> &nbsp;/&nbsp;
                   <a href="https://www.linkedin.com/in/shivani-kamtikar/" target="_blank">LinkedIn</a>
                 </p>
-              </td>
-              <td style="padding:2.5%;width:37%;vertical-align:middle;text-align:center;">
-                <a href="images/headshot.jpg">
-                  <div style="width:200px;height:240px;overflow:hidden;border-radius:50%;display:inline-block;">
-                    <img style="width:100%;height:100%;object-fit:cover;object-position:center top;" alt="profile photo" src="images/headshot.jpg" class="hoverZoomLink">
-                  </div>
-                </a>
-               <!-- Logos section -->
-                <div style="margin-top:15px; display:flex; justify-content:center; align-items:center; gap:20px; flex-wrap:wrap;">
-                  <img src="images/waymo-logo.png" alt="Waymo Logo" style="height:50px;">
-                  <img src="images/UIUC-Logo.jpg" alt="UIUC Logo" style="height:50px;">
-                </div>
-              </td>
-            </tr>
-          </tbody></table>
+            </div>
+          </div>
 
           <!-- Research blurb -->
           <h2 id="research">Research</h2>
